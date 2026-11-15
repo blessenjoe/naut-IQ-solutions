@@ -106,7 +106,8 @@ document.addEventListener('DOMContentLoaded', function() {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
+        const href = this.getAttribute('href');
+        const target = href.length > 1 ? document.querySelector(href) : null;
         if (target) {
             const navHeight = document.querySelector('.navbar').offsetHeight;
             const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
@@ -198,6 +199,8 @@ window.addEventListener('scroll', function() {
     });
 
     navLinks.forEach(link => {
+        // Standalone pages use real page links (not #anchors); leave their active state alone.
+        if (!link.getAttribute('href').startsWith('#')) return;
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${currentSection}`) {
             link.classList.add('active');
@@ -216,6 +219,58 @@ style.textContent = `
     }
 `;
 document.head.appendChild(style);
+
+// Scroll to exit the intro (home page only):
+//  1. Any scroll/touch/key input during the splash skips it immediately.
+//  2. Scrolling down from the hero glides straight to the next section,
+//     so you don't have to scroll through the full-height hero.
+document.addEventListener('DOMContentLoaded', function() {
+    const splash = document.getElementById('splash-screen');
+    const navbar = document.querySelector('.navbar');
+    const hero = document.querySelector('.hero');
+    const about = document.getElementById('about');
+    if (!splash || !hero || !about) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let splashActive = true;
+    let snapping = false;
+    let lastY = window.scrollY;
+
+    function skipSplash() {
+        if (!splashActive) return;
+        splashActive = false;
+        if (navbar) navbar.classList.add('visible');
+        splash.classList.add('hidden');
+        setTimeout(() => { splash.style.display = 'none'; }, 400);
+    }
+
+    // Normal end of the splash (matches the timing in the splash block above)
+    setTimeout(() => { splashActive = false; }, 4600);
+
+    ['wheel', 'touchmove', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, function(e) {
+            if (evt === 'keydown' && !['ArrowDown', 'PageDown', ' ', 'End'].includes(e.key)) return;
+            skipSplash();
+        }, { passive: true });
+    });
+
+    window.addEventListener('scroll', function() {
+        const y = window.scrollY;
+        const goingDown = y > lastY;
+        lastY = y;
+
+        if (splashActive) { skipSplash(); return; }
+
+        const navHeight = navbar ? navbar.offsetHeight : 0;
+        const target = about.offsetTop - navHeight;
+        if (!snapping && goingDown && y > 2 && y < target - 10) {
+            snapping = true;
+            window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
+            setTimeout(() => { snapping = false; lastY = window.scrollY; }, 1000);
+        }
+    }, { passive: true });
+});
+
 
 // Offerings Interactive Category View
 document.addEventListener('DOMContentLoaded', function() {

@@ -725,6 +725,10 @@ html {
 }
 
 /* Footer */
+.footer-pages { margin-bottom: 0.5rem; }
+.footer-pages a { color: #95a5a6; text-decoration: none; }
+.footer-pages a:hover { color: #3498db; }
+
 .footer {
     background: #1a252f;
     color: #7f8c8d;

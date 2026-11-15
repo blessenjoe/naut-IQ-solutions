@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into vessel operations, founded by Master Mariner Blessen Joe Mathews.">
+    <title>Offerings | NautIQ Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration:none"><h1 id="nav-title">NautIQ Solutions</h1></a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="offerings.html" class="nav-link active">Offerings</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+<section id="offerings" class="offerings">
+        <div class="container">
+            <h2>Our Offerings</h2>
+            <div class="offerings-content">
+                <!-- Left Index -->
+                <div class="offerings-index">
+                    <ul class="index-list">
+                        <li><a href="#" class="index-item active" data-category="audits">
+                            <strong>Shipboard Audits</strong>
+                            <span class="index-description">Comprehensive internal audits across ISM, ISPS, MLC, and operational standards</span>
+                        </a></li>
+                        <li><a href="#" class="index-item" data-category="inspections">
+                            <strong>Shipboard Inspections</strong>
+                            <span class="index-description">Pre-inspection preparation for AMSA, SIRE, CDI, hire, sale, and purchase</span>
+                        </a></li>
+                        <li><a href="#" class="index-item" data-category="risk">
+                            <strong>Risk Management</strong>
+                            <span class="index-description">Incident investigation, safety assessments, and operational trend analysis</span>
+                        </a></li>
+                    </ul>
+                </div>
+
+                <!-- Right Detail Card -->
+                <div class="offerings-detail">
+                    <div id="service-content" class="service-detail-card">
+                        <h3 id="category-title">Shipboard Audits</h3>
+                        <div id="category-services" class="category-services-grid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coverage">
+                <h3>Operational Coverage</h3>
+                <p class="coverage-intro">NautIQ Solutions provides audit and inspection attendance across Australia, New Zealand, the Pacific Islands, Japan, and Korea, with vessels in these regions covered on short notice. Coverage across Southeast Asia is also available, subject to additional lead time to arrange the necessary visas.</p>
+                <div class="map-wrap">
+                    <svg id="coverage-map" viewBox="0 0 960 560"></svg>
+                </div>
+                <div class="map-legend">
+                    <span><span class="legend-swatch swatch-primary"></span> Primary coverage — short notice</span>
+                    <span><span class="legend-swatch swatch-extended"></span> Extended coverage — additional lead time</span>
+                </div>
+
+                <!-- Fallback: shown only if JS/the map fails to load, or JS is disabled -->
+                <div class="coverage-grid" id="coverage-grid-fallback" style="display:none;">
+                    <div class="coverage-card">
+                        <h4>Primary Coverage</h4>
+                        <p class="coverage-note">Short notice</p>
+                        <ul class="coverage-list">
+                            <li>Australia</li>
+                            <li>New Zealand</li>
+                            <li>Pacific Islands</li>
+                            <li>Japan</li>
+                            <li>Korea</li>
+                        </ul>
+                    </div>
+                    <div class="coverage-card">
+                        <h4>Extended Coverage</h4>
+                        <p class="coverage-note">Additional lead time required</p>
+                        <ul class="coverage-list">
+                            <li>Southeast Asia (visa arrangements)</li>
+                        </ul>
+                    </div>
+                </div>
+                <noscript>
+                    <style>#coverage-grid-fallback { display: grid !important; } .map-wrap, .map-legend { display: none !important; }</style>
+                </noscript>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; <span id="year">2025</span> NautIQ Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="map-tooltip" id="map-tooltip"></div>
+
+    <script src="vendor/d3.min.js"></script>
+    <script src="vendor/topojson-client.min.js"></script>
+    <script src="vendor/anime.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
