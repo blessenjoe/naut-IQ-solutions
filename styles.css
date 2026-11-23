@@ -336,7 +336,7 @@ html {
 }
 
 .about-text {
-    text-align: center;
+    text-align: left;
     max-width: 900px;
     margin: 0 auto;
 }
@@ -366,10 +366,19 @@ html {
 .vmv-card {
     background: #ffffff;
     border-radius: 12px;
+    overflow: hidden;
     padding: 2rem;
     text-align: center;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     transition: transform 0.3s ease;
+}
+
+.vmv-img {
+    display: block;
+    width: calc(100% + 4rem);
+    height: 200px;
+    object-fit: cover;
+    margin: -2rem -2rem 1.5rem;
 }
 
 .vmv-card:hover {
@@ -559,8 +568,13 @@ html {
 }
 
 .service-item-icon {
-    font-size: 2rem;
     margin-bottom: 0.75rem;
+}
+
+.service-item-icon img {
+    display: block;
+    width: 56px;
+    height: 56px;
 }
 
 .service-item h4 {
@@ -1154,6 +1168,7 @@ html {
 
 /* ---- Interactive coverage map (Offerings) ---- */
 .map-wrap {
+    position: relative;
     background: white;
     border-radius: 12px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.08);
@@ -1184,20 +1199,44 @@ html {
 #coverage-map .country.extended:hover { fill: #c87f0a; }
 
 .map-legend {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    max-width: 340px;
+    background: #ffffff;
+    border: 1px solid #e3e8ee;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    padding: 0.9rem 1.1rem;
     display: flex;
-    justify-content: center;
-    gap: 2rem;
-    margin-top: 1rem;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 0.8rem;
 }
-.map-legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+.legend-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
     font-size: 0.85rem;
     color: #34495e;
+    line-height: 1.35;
+}
+.legend-item strong { color: #14253F; }
+.legend-item small {
+    display: block;
+    color: #7f8c8d;
+    font-size: 0.75rem;
+    margin-top: 0.15rem;
+}
+@media (max-width: 700px) {
+    .map-legend {
+        position: static;
+        max-width: none;
+        margin-top: 1rem;
+    }
 }
 .legend-swatch {
+    flex: none;
+    margin-top: 2px;
     width: 14px;
     height: 14px;
     border-radius: 3px;

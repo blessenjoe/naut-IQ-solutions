@@ -279,22 +279,22 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Shipboard Audits',
             services: [
                 {
-                    icon: '📋',
+                    icon: 'ism-isps-mlc-audits',
                     title: 'Internal ISM, ISPS & MLC Audits',
                     description: '<ul><li>Independent audits conducted in accordance with the ISM Code</li><li>Verify compliance with safety management, security, and crew welfare requirements</li><li>Identify gaps between procedures and actual onboard practices</li><li>Help shore management strengthen compliance and operational reliability</li></ul>'
                 },
                 {
-                    icon: '🧭',
+                    icon: 'navigational-audits',
                     title: 'Navigational Audits',
                     description: '<ul><li>Cover both static and dynamic assessments aligned with SIRE 2.0 standards</li><li>Static reviews examine voyage planning and documentation</li><li>Dynamic audits assess bridge team performance and risk management during live operations</li></ul>'
                 },
                 {
-                    icon: '📦',
+                    icon: 'cargo-mooring-audits',
                     title: 'Cargo & Mooring Audits',
                     description: '<ul><li>Evaluate cargo handling practices and mooring operations</li><li>Aligned with SIRE 2.0 and industry best practices</li><li>Identify operational risks and ensure procedural compliance</li><li>Enhance safety during critical deck operations</li></ul>'
                 },
                 {
-                    icon: '📊',
+                    icon: 'vdr-analysis-audit',
                     title: 'VDR Analysis Audit',
                     description: '<ul><li>Examine Voyage Data Recorder recorded data</li><li>Validate bridge procedures and identify behavioural patterns</li><li>Turn raw data into actionable safety insights</li></ul>'
                 }
@@ -304,27 +304,27 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Shipboard Inspections',
             services: [
                 {
-                    icon: '🔍',
+                    icon: 'pre-amsa-inspections',
                     title: 'Pre-AMSA Inspections',
                     description: '<ul><li>Prepare your vessel for Australian Maritime Safety Authority inspections</li><li>Identify compliance gaps before inspection</li></ul>'
                 },
                 {
-                    icon: '🔍',
+                    icon: 'pre-vetting-inspections',
                     title: 'Pre-Vetting Inspections',
                     description: '<ul><li>Independent inspections to prepare vessels for oil major and chemical industry vetting programmes such as SIRE and CDI</li><li>Identify operational gaps and documentation issues</li><li>Address onboard practices that could affect vetting outcomes</li></ul>'
                 },
                 {
-                    icon: '🔍',
+                    icon: 'pre-hire-inspections',
                     title: 'Pre-Hire Inspections',
                     description: '<ul><li>Thorough assessment of vessel condition and operational readiness</li><li>Ensure charterer hire inspection readiness</li></ul>'
                 },
                 {
-                    icon: '🔍',
+                    icon: 'pre-sale-inspections',
                     title: 'Pre-Sale Inspections',
                     description: '<ul><li>Detailed technical inspection supporting vessel sale</li><li>Comprehensive condition documentation</li></ul>'
                 },
                 {
-                    icon: '🔍',
+                    icon: 'pre-purchase-inspections',
                     title: 'Pre-Purchase Inspections',
                     description: '<ul><li>Due diligence assessment for vessel acquisition</li><li>Identify technical status and regulatory compliance</li></ul>'
                 }
@@ -334,12 +334,12 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Risk Management',
             services: [
                 {
-                    icon: '⚠️',
+                    icon: 'incident-investigation',
                     title: 'Incident Investigation & Root Cause Analysis',
                     description: '<ul><li>Professional investigation of maritime incidents</li><li>Root cause analysis and corrective action plans</li></ul>'
                 },
                 {
-                    icon: '⚠️',
+                    icon: 'safety-risk-assessments',
                     title: 'Safety Risk Assessments',
                     description: '<ul><li>Proactive identification and evaluation of safety risks</li><li>Assessment across vessel operations with prioritization</li></ul>'
                 }
@@ -362,7 +362,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const serviceDiv = document.createElement('div');
             serviceDiv.className = 'service-item';
             serviceDiv.innerHTML = `
-                <div class="service-item-icon">${service.icon}</div>
+                <div class="service-item-icon"><img src="icons/${service.icon}.svg" alt="" width="56" height="56"></div>
                 <h4>${service.title}</h4>
                 <p>${service.description}</p>
             `;
@@ -528,14 +528,15 @@ document.addEventListener('DOMContentLoaded', function() {
             '548'  // Vanuatu
         ]);
         const EXTENDED = new Set([
-            '360', '458', '764', '704', '608', '104', '116', '418', '096', '626' // Southeast Asia
+            '360', '458', '764', '704', '608', '104', '116', '418', '096', '626', // Southeast Asia
+            '156'  // China
         ]);
         const NAMES = {
             '036': 'Australia', '554': 'New Zealand', '392': 'Japan', '410': 'South Korea',
             '598': 'Papua New Guinea', '090': 'Solomon Islands', '548': 'Vanuatu',
             '360': 'Indonesia', '458': 'Malaysia', '764': 'Thailand', '704': 'Vietnam',
             '608': 'Philippines', '104': 'Myanmar', '116': 'Cambodia', '418': 'Laos',
-            '096': 'Brunei', '626': 'Timor-Leste'
+            '096': 'Brunei', '626': 'Timor-Leste', '156': 'China'
         };
 
         const svg = d3.select(svgEl);
