@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into vessel operations, founded by Master Mariner Blessen Joe Mathews.">
     <title>About | NautIQ Solutions</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NautIQ Solutions">
+    <meta property="og:title" content="About | NautIQ Solutions">
+    <meta property="og:description" content="NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into vessel operations, founded by Master Mariner Blessen Joe Mathews.">
+    <meta property="og:url" content="https://nautiqsolutions.com/about.html">
+    <meta property="og:image" content="https://nautiqsolutions.com/images/share-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -12,26 +25,41 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="index.html" style="text-decoration:none"><h1 id="nav-title">NautIQ Solutions</h1></a>
+                <a href="index.html"><img src="images/logo/nautiq-reversed.svg" alt="NautIQ Solutions" width="1175" height="400"></a>
             </div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="about.html" class="nav-link active">About</a></li>
                 <li><a href="offerings.html" class="nav-link">Offerings</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
 <section id="about" class="about">
         <div class="container">
-            <h2>About NautIQ Solutions ⚓</h2>
+            <h1>About NautIQ Solutions <svg class="h2-anchor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M8 11h8M4 14c0 4 3.6 7 8 7s8-3 8-7"/></svg></h1>
             <div class="about-content">
+                <div class="about-brand">
+                    <div class="about-logo-card">
+                        <img src="images/logo/nautiq-color.svg" alt="NautIQ Solutions" width="1175" height="400">
+                    </div>
+                    <div class="stat-strip" id="stat-strip">
+                        <div class="stat-card">
+                            <div class="stat-number" data-target="25" data-suffix="">25</div>
+                            <div class="stat-label">Years of maritime experience</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" data-target="300" data-suffix="+">300+</div>
+                            <div class="stat-label">Ship audits &amp; inspections completed</div>
+                        </div>
+                    </div>
+                </div>
                 <div class="about-text">
                     <p>NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into the true condition of their vessel operations.</p>
                     <p>Like seasoned navigators reading complex waters, we help shore management identify gaps between onboard practice, the vessel’s Safety Management System (SMS), and current industry standards. Our focus is not simply compliance, but clarity; ensuring management teams understand operational risks, performance weaknesses, and areas requiring attention before they escalate into incidents or deficiencies.</p>
@@ -102,24 +130,23 @@
                         <li>Former Marine Superintendent with a leading shipping company for 5 years</li>
                         <li>DNV-Certified ISM / ISPS / MLC Auditor</li>
                     </ul>
-                    <div class="stat-strip" id="stat-strip">
-                        <div class="stat-card">
-                            <div class="stat-number" data-target="25" data-suffix="">25</div>
-                            <div class="stat-label">Years of maritime experience</div>
-                        </div>
-                        <div class="stat-card">
-                            <div class="stat-number" data-target="300" data-suffix="+">300+</div>
-                            <div class="stat-label">Ship audits &amp; inspections completed</div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; <span id="year">2025</span> NautIQ Solutions. All rights reserved.</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html"><img src="images/logo/nautiq-reversed.svg" alt="NautIQ Solutions" width="1175" height="400"></a>
+                <p>&copy; <span id="year">2025</span> NautIQ Solutions. All rights reserved.</p>
+            </div>
+            <nav class="footer-pages" aria-label="Footer">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="offerings.html">Offerings</a>
+                <a href="contact.html">Contact</a>
+            </nav>
         </div>
     </footer>
 

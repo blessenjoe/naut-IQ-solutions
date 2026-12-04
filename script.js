@@ -55,6 +55,16 @@ document.addEventListener('DOMContentLoaded', function() {
         // Start move-to-nav animation after 2 seconds (after fade-in)
         splashTitle.classList.add('animate-to-nav');
 
+        // Glide and shrink the intro logo onto the navbar logo
+        const splashLogo = document.getElementById('splash-logo');
+        const navLogo = navbar.querySelector('.nav-logo img');
+        if (splashLogo && navLogo) {
+            const from = splashLogo.getBoundingClientRect();
+            const to = navLogo.getBoundingClientRect();
+            splashLogo.style.transform =
+                `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})`;
+        }
+
         // Show navbar at the end of the animation for seamless transition
         setTimeout(() => {
             navbar.classList.add('visible');
@@ -78,25 +88,29 @@ document.addEventListener('DOMContentLoaded', function() {
     const navMenu = document.querySelector('.nav-menu');
     
     if (hamburger && navMenu) {
-        hamburger.addEventListener('click', function(e) {
-            e.preventDefault();
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
+        const setMenu = (open) => {
+            hamburger.classList.toggle('active', open);
+            navMenu.classList.toggle('active', open);
+            hamburger.setAttribute('aria-expanded', String(open));
+        };
+
+        hamburger.addEventListener('click', () => setMenu(!navMenu.classList.contains('active')));
 
         // Close mobile menu when clicking on a link
         document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
+            link.addEventListener('click', () => setMenu(false));
         });
 
         // Close mobile menu when clicking outside
         document.addEventListener('click', function(e) {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
+            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) setMenu(false);
+        });
+
+        // Escape closes the menu and returns focus to the toggle
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                setMenu(false);
+                hamburger.focus();
             }
         });
     }
@@ -207,18 +221,6 @@ window.addEventListener('scroll', function() {
         }
     });
 });
-
-// Add CSS for active navigation link
-const style = document.createElement('style');
-style.textContent = `
-    .nav-link.active {
-        color: #3498db !important;
-    }
-    .nav-link.active::after {
-        width: 100% !important;
-    }
-`;
-document.head.appendChild(style);
 
 // Scroll to exit the intro (home page only):
 //  1. Any scroll/touch/key input during the splash skips it immediately.
@@ -373,6 +375,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Set first item as active and render default category
     if (indexItems.length > 0) {
         indexItems[0].classList.add('active');
+        indexItems[0].setAttribute('aria-current', 'true');
         renderCategory('audits');
     }
 
@@ -383,8 +386,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const categoryKey = this.getAttribute('data-category');
 
             // Update active state
-            indexItems.forEach(i => i.classList.remove('active'));
+            indexItems.forEach(i => { i.classList.remove('active'); i.removeAttribute('aria-current'); });
             this.classList.add('active');
+            this.setAttribute('aria-current', 'true');
 
             // Render category
             renderCategory(categoryKey);

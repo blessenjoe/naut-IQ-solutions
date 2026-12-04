@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into vessel operations, founded by Master Mariner Blessen Joe Mathews.">
     <title>Offerings | NautIQ Solutions</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NautIQ Solutions">
+    <meta property="og:title" content="Offerings | NautIQ Solutions">
+    <meta property="og:description" content="NautIQ Solutions provides independent maritime inspections and audits designed to give shipowners and operators clear, practical insight into vessel operations, founded by Master Mariner Blessen Joe Mathews.">
+    <meta property="og:url" content="https://nautiqsolutions.com/offerings.html">
+    <meta property="og:image" content="https://nautiqsolutions.com/images/share-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -12,25 +25,25 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-logo">
-                <a href="index.html" style="text-decoration:none"><h1 id="nav-title">NautIQ Solutions</h1></a>
+                <a href="index.html"><img src="images/logo/nautiq-reversed.svg" alt="NautIQ Solutions" width="1175" height="400"></a>
             </div>
-            <ul class="nav-menu">
+            <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html" class="nav-link">Home</a></li>
                 <li><a href="about.html" class="nav-link">About</a></li>
                 <li><a href="offerings.html" class="nav-link active">Offerings</a></li>
                 <li><a href="contact.html" class="nav-link">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
     </nav>
 
 <section id="offerings" class="offerings">
         <div class="container">
-            <h2>Our Offerings</h2>
+            <h1>Our Offerings</h1>
             <div class="offerings-content">
                 <!-- Left Index -->
                 <div class="offerings-index">
@@ -102,8 +115,17 @@
     </section>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; <span id="year">2025</span> NautIQ Solutions. All rights reserved.</p>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html"><img src="images/logo/nautiq-reversed.svg" alt="NautIQ Solutions" width="1175" height="400"></a>
+                <p>&copy; <span id="year">2025</span> NautIQ Solutions. All rights reserved.</p>
+            </div>
+            <nav class="footer-pages" aria-label="Footer">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="offerings.html">Offerings</a>
+                <a href="contact.html">Contact</a>
+            </nav>
         </div>
     </footer>
 
