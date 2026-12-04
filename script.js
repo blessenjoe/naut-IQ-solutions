@@ -360,12 +360,15 @@ document.addEventListener('DOMContentLoaded', function() {
         categoryTitle.textContent = category.title;
         categoryServices.innerHTML = '';
 
+        // Service titles sit one level below the category title on each page
+        const level = Number(categoryTitle.tagName[1]) + 1;
+
         category.services.forEach(service => {
             const serviceDiv = document.createElement('div');
             serviceDiv.className = 'service-item';
             serviceDiv.innerHTML = `
                 <div class="service-item-icon"><img src="icons/${service.icon}.svg" alt="" width="56" height="56"></div>
-                <h4>${service.title}</h4>
+                <h${level}>${service.title}</h${level}>
                 <p>${service.description}</p>
             `;
             categoryServices.appendChild(serviceDiv);

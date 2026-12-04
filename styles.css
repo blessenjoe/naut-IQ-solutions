@@ -369,7 +369,7 @@ html {
     background: #E5E8E5;
 }
 
-.about :is(h1, h2) {
+.about > .container > :is(h1, h2) {
     text-align: center;
     font-size: 2.5rem;
     margin-bottom: 3rem;
@@ -377,7 +377,7 @@ html {
     position: relative;
 }
 
-.about :is(h1, h2)::after {
+.about > .container > :is(h1, h2)::after {
     content: '';
     position: absolute;
     bottom: -10px;
@@ -489,7 +489,7 @@ html {
     transform: translateY(-5px);
 }
 
-.vmv-card h3 {
+.vmv-card :is(h2, h3) {
     font-size: 1.4rem;
     color: #14253F;
     margin-bottom: 1rem;
@@ -514,7 +514,7 @@ html {
     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
 
-.offerings :is(h1, h2) {
+.offerings > .container > :is(h1, h2) {
     text-align: center;
     font-size: 2.5rem;
     margin-bottom: 3rem;
@@ -522,7 +522,7 @@ html {
     position: relative;
 }
 
-.offerings :is(h1, h2)::after {
+.offerings > .container > :is(h1, h2)::after {
     content: '';
     position: absolute;
     bottom: -10px;
@@ -642,7 +642,7 @@ html {
     overflow-y: auto;
 }
 
-.service-detail-card h3 {
+.service-detail-card > :is(h2, h3) {
     color: #2c3e50;
     font-size: 2rem;
     margin-bottom: 2rem;
@@ -679,7 +679,7 @@ html {
     height: 56px;
 }
 
-.service-item h4 {
+.service-item :is(h3, h4) {
     color: #2c3e50;
     font-size: 1.1rem;
     margin-bottom: 0.75rem;
@@ -737,7 +737,7 @@ html {
     color: #ecf0f1;
 }
 
-.contact :is(h1, h2) {
+.contact > .container > :is(h1, h2) {
     text-align: center;
     font-size: 2.5rem;
     margin-bottom: 3rem;
@@ -745,7 +745,7 @@ html {
     position: relative;
 }
 
-.contact :is(h1, h2)::after {
+.contact > .container > :is(h1, h2)::after {
     content: '';
     position: absolute;
     bottom: -10px;
@@ -764,7 +764,7 @@ html {
     align-items: center;
 }
 
-.contact-info h3 {
+.contact-info > :is(h2, h3) {
     font-size: 1.5rem;
     margin-bottom: 1rem;
     color: var(--blue-light);
@@ -993,9 +993,9 @@ html {
         font-size: 2rem;
     }
 
-    .about :is(h1, h2),
-    .offerings :is(h1, h2),
-    .contact :is(h1, h2) {
+    .about > .container > :is(h1, h2),
+    .offerings > .container > :is(h1, h2),
+    .contact > .container > :is(h1, h2) {
         font-size: 2rem;
     }
 
@@ -1025,7 +1025,7 @@ html {
     border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-.who-we-are h3 {
+.who-we-are > :is(h2, h3) {
     font-size: 2rem;
     color: var(--logo-navy);
     margin-bottom: 1.5rem;
@@ -1048,7 +1048,7 @@ html {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
-.credentials-card h4 {
+.credentials-card :is(h3, h4) {
     color: #14253F;
     font-size: 1.2rem;
     margin-bottom: 1rem;
@@ -1090,7 +1090,7 @@ html {
     border-top: 1px solid rgba(0, 0, 0, 0.1);
 }
 
-.coverage h3 {
+.coverage > :is(h2, h3) {
     text-align: center;
     font-size: 2rem;
     color: var(--logo-navy);
@@ -1118,7 +1118,7 @@ html {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
 }
 
-.coverage-card h4 {
+.coverage-card :is(h3, h4) {
     color: #2c3e50;
     font-size: 1.15rem;
     margin-bottom: 0.5rem;
